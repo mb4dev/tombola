@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    overflow: hidden;
+  }
+}
+
+
+@theme {
+    --color-primary: #ff8da1;
+    --color-primary-dark: #e86f87;
+
+    
+
+    --color-secondary: #27bef5;
+    --color-secondary-border: #1c87ad;
+    
+    --color-ball-temp : #f2bbc3;
+    --color-ball-border-temp: #bd959b;
+    --color-ball: #7d8082;
+    --color-ball-border: #555759; 
+
+    --color-text: #ffffff;
+    --color-text-dark: #1f2937;
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(0.7);
+        box-shadow: 0 0 0 rgba(39, 190, 245, 0);
+    }
+60% {
+        transform: scale(1.25);
+        box-shadow:
+            0 0 12px rgba(39, 190, 245, 0.8),
+            0 0 24px rgba(39, 190, 245, 0.6),
+            0 0 36px rgba(39, 190, 245, 0.4);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(39, 190, 245, 0);
+    }
+}
+
+@utility animate-pop {
+    animation: pop 1s ease-out 1;
+}
+
+@keyframes number-pop {
+    0% {
+        transform: scale(0.5) rotate(-20deg);
+        opacity: 0;
+    }
+
+    60% {
+        transform: scale(1.2) rotate(5deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+@utility animate-number-pop {
+    animation: number-pop 500ms ease-out 1;
+}
+
+
+
+/* temp */
