@@ -1,7 +1,7 @@
 import { Buco } from "./Buco";
 import { Pallina } from "./Pallina";
 
-const POSTI = 2;
+const POSTI = 1;
 const FORMA = 'h-16 w-16 text-2xl'  
 
 export function UltimiEstratti({ estratti }){

@@ -5,7 +5,7 @@ export const DURATA_ESTRAZIONE = 1500;
 
 export function useTombola(){
     const [estratti, setEstratti] = useState([]);
-    const [corrente, setCorrente] = useState([]);
+    const [corrente, setCorrente] = useState(null);
     const [inEstrazione, setInEstrazione] = useState(false);
     //const [precedente, setPrecedente] = useState([]);
 
@@ -25,10 +25,14 @@ export function useTombola(){
         const n = disponibili[random];
 
         setTimeout(() => {
-            setEstratti([...estratti, n]);
+             
             setCorrente(n);
             setInEstrazione(false);
-            occupato.current = false;
+
+            setTimeout(()=> {
+                setEstratti((prima) => [...prima, n])
+                occupato.current = false;
+            }, DURATA_ESTRAZIONE / 3)
         }, DURATA_ESTRAZIONE);
 
     }
