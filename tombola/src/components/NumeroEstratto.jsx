@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "preact/hooks";
 import { NUMERI } from "../useTombola";
+import { Pallina } from "./Pallina";
 
 export function NumeroEstratto({ numero, inEstrazione }){
 
@@ -20,12 +21,16 @@ export function NumeroEstratto({ numero, inEstrazione }){
     const mostrato = inEstrazione ? casuale : numero
 
     return (
-        <div className={
-            'relative flex h-56 w-56 items-center justify-center rounded-full bg-secondary shadow-2xl' + 
-            (inEstrazione ? 'border' : 'animate-spin-y')}
-            >
-            <h1 className="text-8xl font-bold">{mostrato}</h1>
-    </div>    
+        <>
+              <Pallina 
+                numero={mostrato} 
+                colore="bg-secondary"
+                textc="text-black"
+                luce={true}     
+                classe="text-8xl h-56 w-56"
+           ></Pallina>
+        </>
+        
     
     )
 }

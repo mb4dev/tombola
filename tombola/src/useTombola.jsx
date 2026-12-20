@@ -1,20 +1,35 @@
-import { useState } from "preact/hooks";
+import { useRef, useState } from "preact/hooks";
 
 export const NUMERI = Array.from({ length: 90 }, (_, i) => i + 1);
+export const DURATA_ESTRAZIONE = 1500;
 
 export function useTombola(){
     const [estratti, setEstratti] = useState([]);
     const [corrente, setCorrente] = useState([]);
-    const [precedente, setPrecedente] = useState([]);
+    const [inEstrazione, setInEstrazione] = useState(false);
+    //const [precedente, setPrecedente] = useState([]);
+
+    const occupato = useRef(false);
 
     function estrai(){
+        if (occupato.current) return; 
+        
         const disponibili = NUMERI.filter((n) => !estratti.includes(n))        
+
+        if (disponibili.length === 0) return 
+
+        occupato.current = true;
+        setInEstrazione(true);
 
         const random = Math.floor(Math.random() * disponibili.length)
         const n = disponibili[random];
-        setPrecedente(corrente);
-        setCorrente(n);
-        setEstratti([...estratti, n]);
+
+        setTimeout(() => {
+            setEstratti([...estratti, n]);
+            setCorrente(n);
+            setInEstrazione(false);
+            occupato.current = false;
+        }, DURATA_ESTRAZIONE);
 
     }
 
@@ -24,7 +39,7 @@ export function useTombola(){
         setPrecedente(null);
     }
 
-    return { estrai, reset, corrente, precedente, estratti }
+    return { estratti, corrente, inEstrazione, estrai }
 }
 
 
