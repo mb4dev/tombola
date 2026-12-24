@@ -7,6 +7,7 @@ import { BingoState, PartitaDto } from "./types";
 import { PannelloLaterale } from "./components/PannelloLaterale";
 import { Tabellone } from "./components/Tabellone";
 import { newGame } from "./functions";
+import { isTauri } from "@tauri-apps/api/core";
 
 
 export class BrowserStorage implements StorageService {
@@ -31,11 +32,12 @@ export class BrowserStorage implements StorageService {
 
 function App() {
   const storageService = useMemo(() => {
-    console.log("Salvataggio in browser");
-    if (!window.__TAURI_INTERNALS__) {
+    if (isTauri()){
+      console.log("Salvataggio in browser");
       return new BrowserStorage();
     }
-
+    
+    console.log("Salvataggio in browser");
     return new RustStorageService();
   }, []);
 
