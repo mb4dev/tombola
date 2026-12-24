@@ -18,6 +18,7 @@ export interface BingoController {
 export interface PartitaDto {
   id: string          
   estratti: number[]
+  terminata: boolean
 }
 
 export const BALL_SIZES = {

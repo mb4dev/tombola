@@ -3,10 +3,9 @@ import { useMemo } from "preact/hooks";
 import "./App.css";
 import { useBingo } from "./hooks/useBingo";
 import { RustStorageService, StorageService } from "./services/storage";
-import { BingoState, PartitaDto } from "./types";
+import { PartitaDto } from "./types";
 import { PannelloLaterale } from "./components/PannelloLaterale";
 import { Tabellone } from "./components/Tabellone";
-import { newGame } from "./functions";
 import { isTauri } from "@tauri-apps/api/core";
 
 
@@ -19,11 +18,15 @@ export class BrowserStorage implements StorageService {
         );
     }
 
-    async carica(): Promise<BingoState> {
+    async carica(): Promise<PartitaDto> {
         const data = localStorage.getItem("bingo");
 
         if (!data) {
-            return newGame();
+            return {
+              id: crypto.randomUUID(), 
+              estratti: [1, 2, 3],
+              terminata: false   
+            }
         }
 
         return JSON.parse(data);

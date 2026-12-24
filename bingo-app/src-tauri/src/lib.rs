@@ -1,23 +1,30 @@
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-use std::{fs::{self, DirBuilder, File}, io::{self, Write}};
+use std::{fs::{self, DirBuilder, File}, io::{self, Write}, path::PathBuf};
 mod dto;
 use std::env;
 
 use tauri::{AppHandle, Manager};
 
+use crate::dto::PartitaDto;
+
 const DIR_NAME : &str = "bingo_data";
 
-#[tauri::command]
-fn save(app: AppHandle,  dto: dto::PartitaDto) -> Result<(), String>{
+fn get_directory(app: AppHandle) -> Result<PathBuf, String> {
     let base_dir = app
         .path()
         .app_data_dir()
         .map_err(|e| e.to_string())?;
 
+    let dir_path = base_dir.join(DIR_NAME);
+    return Ok(dir_path)
+}
+
+#[tauri::command]
+fn save(app: AppHandle,  dto: dto::PartitaDto) -> Result<(), String>{
+
+    let dir_path = get_directory(app)?;
     // creo directory dove si trova l'eseguibile
     //let current_dir = env::current_exe().map_err(|e| e.to_string())?;//env::current_dir().unwrap();
-
-    let dir_path = base_dir.join(DIR_NAME);
     println!("Salvataggio dati in: {:?}", dir_path);
     let mut builder = DirBuilder::new();
     builder.recursive(true);
@@ -55,13 +62,65 @@ fn save(app: AppHandle,  dto: dto::PartitaDto) -> Result<(), String>{
 }
 
 
+#[tauri::command]
+fn load(app: AppHandle) -> Result<PartitaDto, String> {
+    let dir_path = get_directory(app)?;
+
+    if !dir_path.exists() {
+        return Err("Nessuna partita salvata".into());
+    }
+
+    let mut ultimo_file = None;
+    let mut ultima_data = None;
+
+
+    for entry in fs::read_dir(&dir_path).map_err(|e| e.to_string())? {
+        let entry = entry.map_err(|e| e.to_string())?;
+
+        let path = entry.path();
+
+
+        if path.extension().and_then(|e| e.to_str()) != Some("json") {
+            continue;
+        }
+
+
+        let metadata = fs::metadata(&path)
+            .map_err(|e| e.to_string())?;
+
+        let modificato = metadata
+            .modified()
+            .map_err(|e| e.to_string())?;
+
+
+        if ultima_data.is_none() || modificato > ultima_data.unwrap() {
+            ultima_data = Some(modificato);
+            ultimo_file = Some(path);
+        }
+    }
+
+
+    let file_path = ultimo_file
+        .ok_or("Nessun file partita trovato")?;
+
+
+    let content = fs::read_to_string(file_path)
+        .map_err(|e| e.to_string())?;
+
+
+    let partita: PartitaDto =
+        serde_json::from_str(&content)
+            .map_err(|e| e.to_string())?;
+
+    Ok(partita)
+}
 
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
-        .invoke_handler(tauri::generate_handler![save])
+        .invoke_handler(tauri::generate_handler![save, load])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

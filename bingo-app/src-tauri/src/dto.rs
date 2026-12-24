@@ -6,4 +6,5 @@ use serde::{Serialize, Deserialize};
 pub struct PartitaDto {
     pub id: String,
     pub estratti: Vec<u8>,
+    pub terminata: bool
 }

@@ -1,9 +1,9 @@
 import { invoke } from "@tauri-apps/api/core"
-import { BingoState, PartitaDto } from "../types"
+import { PartitaDto } from "../types"
 
 export interface StorageService {
     salva(dto: PartitaDto): Promise<void>
-    carica(): Promise<BingoState>
+    carica(): Promise<PartitaDto>
 }
 
 
@@ -11,8 +11,8 @@ export class RustStorageService implements StorageService{
     salva(dto: PartitaDto): Promise<void> {
         return invoke("save", { dto: dto});
     }
-    carica(): Promise<BingoState> {
-        throw new Error("Method not implemented.")
+    carica(): Promise<PartitaDto> {
+        return invoke("load");
     }
 }
 
