@@ -3,7 +3,7 @@ import { useMemo } from "preact/hooks";
 import "./App.css";
 import { useBingo } from "./hooks/useBingo";
 import { RustStorageService, StorageService } from "./services/storage";
-import { BingoState } from "./types";
+import { BingoState, PartitaDto } from "./types";
 import { PannelloLaterale } from "./components/PannelloLaterale";
 import { Tabellone } from "./components/Tabellone";
 import { newGame } from "./functions";
@@ -11,10 +11,10 @@ import { newGame } from "./functions";
 
 export class BrowserStorage implements StorageService {
 
-    async salva(state: BingoState): Promise<void> {
+    async salva(dto: PartitaDto): Promise<void> {
         localStorage.setItem(
             "bingo",
-            JSON.stringify(state),
+            JSON.stringify(dto),
         );
     }
 
@@ -31,6 +31,11 @@ export class BrowserStorage implements StorageService {
 
 function App() {
   const storageService = useMemo(() => {
+    console.log("Salvataggio in browser");
+    if (!window.__TAURI_INTERNALS__) {
+      return new BrowserStorage();
+    }
+
     return new RustStorageService();
   }, []);
 
@@ -38,7 +43,7 @@ function App() {
  
   return (
       <>
-      <div class="grid h-dvh grid-cols-12 gap-8 p-12 overflow-hidden">
+      <div class="grid h-dvh grid-cols-12 gap-6 p-10 overflow-hidden">
         <Tabellone estratti={state.estratti}/>
         <PannelloLaterale
           state={state}

@@ -10,9 +10,9 @@ interface TabelloneProps {
 export function Tabellone({estratti}: TabelloneProps){
     return (
     <>
-        <section class="col-span-7 flex min-h-0 items-center justify-center rounded-xl overflow-hidden bg-primary shadow-2xl p-8">
+        <section class="col-span-7 flex min-h-0 items-center justify-center rounded-xl overflow-hidden bg-primary shadow-2xl p-10">
 
-            <div class="grid aspect-square h-full w-full grid-cols-2 gap-10">
+            <div class="grid h-full w-full grid-cols-2 gap-7">
                 { BLOCCHI.map((num, i) => (  
                     <Blocco numeri={num} key={i} estratti={estratti}/> 
                 ))}
@@ -20,6 +20,4 @@ export function Tabellone({estratti}: TabelloneProps){
 
         </section>
     </>);
-
-
 }
