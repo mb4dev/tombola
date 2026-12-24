@@ -32,7 +32,7 @@ export class BrowserStorage implements StorageService {
 
 function App() {
   const storageService = useMemo(() => {
-    if (isTauri()){
+    if (!isTauri()){
       console.log("Salvataggio in browser");
       return new BrowserStorage();
     }
@@ -45,7 +45,7 @@ function App() {
  
   return (
       <>
-      <div class="grid h-dvh grid-cols-12 gap-6 p-10 overflow-hidden">
+      <div class="box-border grid h-screen grid-cols-12 gap-6 p-6 overflow-hidden">
         <Tabellone estratti={state.estratti}/>
         <PannelloLaterale
           state={state}
