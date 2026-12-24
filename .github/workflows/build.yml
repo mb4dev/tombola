@@ -7,14 +7,15 @@ on:
 
 jobs:
   build:
-    strategy:
-      matrix:
-        platform: [ubuntu-latest, windows-latest]
+    runs-on: windows-latest
 
-    runs-on: ${{ matrix.platform }}
+    defaults:
+      run:
+        working-directory: bingo-app
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Setup Node
         uses: actions/setup-node@v4
