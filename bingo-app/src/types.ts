@@ -3,11 +3,16 @@ export interface BingoState {
     estratti: number[]
     corrente: number | null
     inEstrazione: boolean
+    premi: Premio[]
 }
+
+
+export type Premio = "ambo" | "terno" | "quaterna" | "tombola";
 
 export interface BingoActions {
     estrai(): void
     reset(): void
+    assegnaPremio(premio: Premio) : void 
 }
 
 export interface BingoController {
@@ -18,6 +23,7 @@ export interface BingoController {
 export interface PartitaDto {
   id: string          
   estratti: number[]
+  premi: Premio[]
   terminata: boolean
 }
 

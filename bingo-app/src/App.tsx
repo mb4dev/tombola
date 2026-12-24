@@ -25,7 +25,8 @@ export class BrowserStorage implements StorageService {
             return {
               id: crypto.randomUUID(), 
               estratti: [1, 2, 3],
-              terminata: false   
+              terminata: false,
+              premi: []  
             }
         }
 

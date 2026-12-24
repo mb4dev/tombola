@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { StorageService } from "../services/storage";
-import { BingoController, BingoState, PartitaDto } from "../types";
+import { BingoController, BingoState, Premio } from "../types";
 import { DURATA_ESTRAZIONE, NUMERI } from "../constants";
-import { isGameOver, newGame } from "../functions";
+import { fromPartitaDto, newGame, toPartitaDTO } from "../functions";
 
 
 export function useBingo(storage: StorageService) : BingoController{
@@ -19,15 +19,10 @@ export function useBingo(storage: StorageService) : BingoController{
     useEffect(() => {
         async function init() {
             try {
-                const p = await storage.carica();
-
-                if (!p.terminata) {
-                    setState({
-                        id: p.id,
-                        estratti: p.estratti,
-                        corrente: p.estratti.at(-1) ?? null,
-                        inEstrazione: false
-                    });
+                const loaded = await storage.carica();
+                if (!loaded.terminata) {
+                    const s = fromPartitaDto(loaded, newGame)
+                    setState(s);
                 } else {
                     setState(newGame());
                 }
@@ -47,16 +42,12 @@ export function useBingo(storage: StorageService) : BingoController{
 
         if (!initialized.current ) return;
         console.log("salvataggio")
+        const dto = toPartitaDTO(state);
         
-        let dto : PartitaDto = {
-            id : state.id,
-            estratti: state.estratti,
-            terminata: isGameOver(state.estratti)
-        };
         storage.salva(dto).catch((err) => {
             console.log(err)
         })
-    }, [state.estratti])
+    }, [state.estratti, state.premi])
     
 
     function estrai() : void {
@@ -91,10 +82,25 @@ export function useBingo(storage: StorageService) : BingoController{
         setState(newGame())
     }
 
+    function assegnaPremio(premio: Premio){
+        setState(old => {
+            if (old.premi.includes(premio)) return old;
+
+            return {
+                ...old, 
+                premi : [
+                    ...old.premi,
+                    premio
+                ]
+            };
+        })
+    }
+
     return {
         state: state, 
         actions: {
             estrai: estrai,
-            reset: reset
+            reset: reset,
+            assegnaPremio: assegnaPremio
     }}
 }
