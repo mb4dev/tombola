@@ -96,11 +96,19 @@ export function useBingo(storage: StorageService) : BingoController{
         })
     }
 
+    function resetPremio(premio: Premio) {
+        setState(old => ({
+            ...old,
+            premi: old.premi.filter(p => p !== premio)
+        }));
+    }
+
     return {
         state: state, 
         actions: {
             estrai: estrai,
             reset: reset,
-            assegnaPremio: assegnaPremio
+            assegnaPremio: assegnaPremio,
+            resetPremio: resetPremio
     }}
 }

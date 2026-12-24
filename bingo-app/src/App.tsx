@@ -55,6 +55,8 @@ function App() {
           state={state}
           onEstrai={actions.estrai}
           onReset={actions.reset}
+          onPremio={actions.assegnaPremio}
+          onResetPremio={actions.resetPremio}
         />
       </div>
     </>

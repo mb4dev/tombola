@@ -1,8 +1,8 @@
 import { NUMERI } from "./constants";
-import { BingoState, PartitaDto } from "./types";
+import { BingoState, PartitaDto, Premio } from "./types";
 
-export function isGameOver(estratti: number[]) : boolean {
-    return estratti.length === NUMERI.length
+export function isGameOver(estratti: number[], premi: Premio[]) : boolean {
+    return estratti.length === NUMERI.length || premi.includes("tombola");
 }
 
 export function toPartitaDTO(state: BingoState) : PartitaDto {
@@ -10,7 +10,7 @@ export function toPartitaDTO(state: BingoState) : PartitaDto {
         id: state.id, 
         estratti: state.estratti, 
         premi : state.premi, 
-        terminata: isGameOver(state.estratti)
+        terminata: isGameOver(state.estratti, state.premi)
     }
 }
 

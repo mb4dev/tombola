@@ -13,6 +13,7 @@ export interface BingoActions {
     estrai(): void
     reset(): void
     assegnaPremio(premio: Premio) : void 
+    resetPremio(premio: Premio) : void
 }
 
 export interface BingoController {

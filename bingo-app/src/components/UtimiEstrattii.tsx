@@ -21,7 +21,7 @@ export function UltimiEstratti({ estratti } : UltimiEstrattiProps){
         return numero ? (
           <Pallina key={numero} numero={numero} size={BallSize.piccola} classe="shadow-2xl"/>
         ) : (
-          <Buco numero={null} size={BallSize.piccola} key={`vuoto-${i}`}/>
+          <Buco size={BallSize.piccola} key={`vuoto-${i}`}/>
         )
       })}
     </div>

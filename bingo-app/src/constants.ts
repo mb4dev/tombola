@@ -1,5 +1,12 @@
 
 export const NUMERI : Array<number>= Array.from({ length: 90 }, (_, i) => i + 1);
+export const PREMI = [
+    "ambo",
+    "terno",
+    "quaterna",
+    "tombola"
+] as const;
+
 export const DURATA_ESTRAZIONE : number = 500;
 
 export const BallSize = {
