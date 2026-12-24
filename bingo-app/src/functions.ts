@@ -23,7 +23,7 @@ export function fromPartitaDto(
     ...base,
     id: dto.id,
     estratti: dto.estratti,
-    premi: dto.premi,
+    premi: dto.premi ?? [],
     corrente: dto.estratti.length > 0 ? dto.estratti[dto.estratti.length - 1] : null,
     inEstrazione: false,
   };
